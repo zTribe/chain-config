@@ -6,6 +6,7 @@
   "required": [
     "schemaVersion",
     "chainId",
+    "blockTimeMs",
     "slug",
     "name",
     "nativeCurrency",
@@ -21,6 +22,11 @@
   "properties": {
     "schemaVersion": {
       "const": 1
+    },
+    "blockTimeMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
     },
     "chainId": {
       "type": "integer",

@@ -76,3 +76,15 @@ test("environment is explicitly typed, independent from chain name", () => {
   copied.environment = "staging";
   assert.throws(() => validateChainConfig(copied), /network environment/);
 });
+
+test("every network requires a positive integer block interval in milliseconds", () => {
+  for (const id of [56, 97]) {
+    const chain = requireChainConfig(id);
+    assert.equal(chain.blockTimeMs, 450);
+    const { blockTimeMs, ...missing } = chain;
+    assert.throws(() => validateChainConfig(missing), /blockTimeMs/);
+    for (const invalid of [0, -1, 0.45, "450", NaN, 2 ** 53]) {
+      assert.throws(() => validateChainConfig({ ...chain, blockTimeMs: invalid }), /blockTimeMs/);
+    }
+  }
+});

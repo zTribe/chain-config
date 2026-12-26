@@ -3,6 +3,7 @@ export default [
   {
     "schemaVersion": 1,
     "chainId": 56,
+    "blockTimeMs": 450,
     "slug": "bsc-mainnet",
     "name": "BNB Smart Chain Mainnet",
     "nativeCurrency": {
@@ -92,6 +93,7 @@ export default [
   {
     "schemaVersion": 1,
     "chainId": 97,
+    "blockTimeMs": 450,
     "slug": "bsc-testnet",
     "name": "BNB Smart Chain Testnet",
     "nativeCurrency": {

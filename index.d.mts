@@ -22,6 +22,7 @@ export interface ReservePolicy {
 export interface ChainConfig {
   schemaVersion: 1;
   chainId: number;
+  blockTimeMs: number;
   slug: string;
   name: string;
   environment: "mainnet" | "testnet";

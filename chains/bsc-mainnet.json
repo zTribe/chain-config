@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "chainId": 56,
+  "blockTimeMs": 450,
   "slug": "bsc-mainnet",
   "name": "BNB Smart Chain Mainnet",
   "nativeCurrency": {
