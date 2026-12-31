@@ -31,7 +31,7 @@ For a new EVM chain, default all capabilities to false until protocol and indexe
 
 ## Testnet Quote prices
 
-The 45 BSC test Quotes deployed in [this batch](https://testnet.bscscan.com/tx/0x66a1467d90012128a81475edad3df262273f253de13c809c1cf6da6b2bf79936) have explicit `priceReference` entries in `chains/bsc-testnet.json`. Each points to a chain ID and a registry key in `chains/bsc-mainnet.json`. Keys are uppercase. Symbols preserve the spelling returned by each contract.
+41 of the 45 BSC test Quotes deployed in [this batch](https://testnet.bscscan.com/tx/0x66a1467d90012128a81475edad3df262273f253de13c809c1cf6da6b2bf79936) have explicit `priceReference` entries in `chains/bsc-testnet.json`. Each points to a chain ID and a registry key in `chains/bsc-mainnet.json`. Keys are uppercase. Symbols preserve the spelling returned by each contract.
 
 ```js
 import { getPriceReference } from "@ztribe/chain-config";

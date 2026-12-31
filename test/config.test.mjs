@@ -90,9 +90,9 @@ test("every network requires a positive integer block interval in milliseconds",
   }
 });
 
-test("45 BSC test quotes resolve by address to distinct mainnet assets without new permissions", () => {
+test("41 BSC test quotes resolve by address to distinct mainnet assets without new permissions", () => {
   const quotes = Object.entries(getChainConfig(97).tokens).filter(([, t]) => t.priceReference);
-  assert.equal(quotes.length, 45);
+  assert.equal(quotes.length, 41);
   const targets = new Set();
   for (const [key, token] of quotes) {
     const ref = getPriceReference("97", token.address);
@@ -106,7 +106,7 @@ test("45 BSC test quotes resolve by address to distinct mainnet assets without n
       assert.ok(!getChainConfig(id).valuation.stablecoinCandidates.includes(key));
     }
   }
-  assert.equal(targets.size, 45);
+  assert.equal(targets.size, 41);
   assert.equal(getChainConfig(97).valuation.assumeTestnetRealUsd, false);
 });
 
@@ -122,7 +122,7 @@ test("price references preserve on-chain symbol case and never infer from a tick
   const target = getPriceReference(97, xaut.address);
   assert.equal(target.symbol, "XAUt");
   assert.equal(target.decimals, 6);
-  assert.equal(getTokenByKey(97, "WBANKCX").symbol, "wBANKCx");
+  assert.equal(getTokenByKey(97, "WTCENTX").symbol, "wTCENTx");
 });
 
 test("reject malformed, circular and unresolved price references", () => {
@@ -143,4 +143,10 @@ test("reject malformed, circular and unresolved price references", () => {
   }
   registry.set(999, {...testnet, chainId: 999});
   assert.throws(() => validatePriceReferences(registry), /unknown mainnet priceReference/);
+});
+
+test("excluded BSC quotes are absent from both networks", () => {
+  for (const key of ["WBANKCX", "WXIAOX", "WPOPMTX", "AWDH"]) {
+    for (const chainId of [56, 97]) assert.equal(getTokenByKey(chainId, key), null);
+  }
 });

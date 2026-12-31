@@ -216,26 +216,6 @@
         "asset": "BRKBB"
       }
     },
-    "WBANKCX": {
-      "address": "0xc3b9773377872abdbca702e8fb5ad5f273faa8b1",
-      "symbol": "wBANKCx",
-      "decimals": 18,
-      "icon": "wbankcx",
-      "priceReference": {
-        "chainId": 56,
-        "asset": "WBANKCX"
-      }
-    },
-    "WXIAOX": {
-      "address": "0xbbe4e2d692c408da6420fcd2604abfe333ae56d7",
-      "symbol": "wXIAOx",
-      "decimals": 18,
-      "icon": "wxiaox",
-      "priceReference": {
-        "chainId": 56,
-        "asset": "WXIAOX"
-      }
-    },
     "WTCENTX": {
       "address": "0xd9ca01e990a58441a64c23a1dca799565962a96a",
       "symbol": "wTCENTx",
@@ -244,16 +224,6 @@
       "priceReference": {
         "chainId": 56,
         "asset": "WTCENTX"
-      }
-    },
-    "WPOPMTX": {
-      "address": "0x8026b52fd4d06a79940d5aaff6b4f0221e21ff53",
-      "symbol": "wPOPMTx",
-      "decimals": 18,
-      "icon": "wpopmtx",
-      "priceReference": {
-        "chainId": 56,
-        "asset": "WPOPMTX"
       }
     },
     "AGPUB": {
@@ -284,16 +254,6 @@
       "priceReference": {
         "chainId": 56,
         "asset": "AMCB"
-      }
-    },
-    "AWDH": {
-      "address": "0x4dfb1bb6b40ffb297bfd52a04a7c4679c14c29ed",
-      "symbol": "aWDH",
-      "decimals": 18,
-      "icon": "awdh",
-      "priceReference": {
-        "chainId": 56,
-        "asset": "AWDH"
       }
     },
     "MSFTB": {

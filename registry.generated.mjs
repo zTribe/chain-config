@@ -142,29 +142,11 @@ export default [
         "decimals": 18,
         "icon": "brkbb"
       },
-      "WBANKCX": {
-        "address": "0xdd5126d49b4c1e075c5b4249e289f1a00cc0a285",
-        "symbol": "wBANKCx",
-        "decimals": 18,
-        "icon": "wbankcx"
-      },
-      "WXIAOX": {
-        "address": "0x076cf393e701839fc7a5832d2c68aafa235682ae",
-        "symbol": "wXIAOx",
-        "decimals": 18,
-        "icon": "wxiaox"
-      },
       "WTCENTX": {
         "address": "0x41333df9e7639188bbfca5522dc4844398af9f9e",
         "symbol": "wTCENTx",
         "decimals": 18,
         "icon": "wtcentx"
-      },
-      "WPOPMTX": {
-        "address": "0x4ebf5fd25b02022afad96e2fa25da54a246fded0",
-        "symbol": "wPOPMTx",
-        "decimals": 18,
-        "icon": "wpopmtx"
       },
       "AGPUB": {
         "address": "0xa455ae0f04a2b86eee47adca98985e61d14cbefb",
@@ -183,12 +165,6 @@ export default [
         "symbol": "AMCB",
         "decimals": 18,
         "icon": "amcb"
-      },
-      "AWDH": {
-        "address": "0x6458d4844ccaad06dbf566d1df93d8815f89d9b0",
-        "symbol": "aWDH",
-        "decimals": 18,
-        "icon": "awdh"
       },
       "MSFTB": {
         "address": "0x80106cb3ead06659a5ad19df39d9b4733863b9b0",
@@ -578,26 +554,6 @@ export default [
           "asset": "BRKBB"
         }
       },
-      "WBANKCX": {
-        "address": "0xc3b9773377872abdbca702e8fb5ad5f273faa8b1",
-        "symbol": "wBANKCx",
-        "decimals": 18,
-        "icon": "wbankcx",
-        "priceReference": {
-          "chainId": 56,
-          "asset": "WBANKCX"
-        }
-      },
-      "WXIAOX": {
-        "address": "0xbbe4e2d692c408da6420fcd2604abfe333ae56d7",
-        "symbol": "wXIAOx",
-        "decimals": 18,
-        "icon": "wxiaox",
-        "priceReference": {
-          "chainId": 56,
-          "asset": "WXIAOX"
-        }
-      },
       "WTCENTX": {
         "address": "0xd9ca01e990a58441a64c23a1dca799565962a96a",
         "symbol": "wTCENTx",
@@ -606,16 +562,6 @@ export default [
         "priceReference": {
           "chainId": 56,
           "asset": "WTCENTX"
-        }
-      },
-      "WPOPMTX": {
-        "address": "0x8026b52fd4d06a79940d5aaff6b4f0221e21ff53",
-        "symbol": "wPOPMTx",
-        "decimals": 18,
-        "icon": "wpopmtx",
-        "priceReference": {
-          "chainId": 56,
-          "asset": "WPOPMTX"
         }
       },
       "AGPUB": {
@@ -646,16 +592,6 @@ export default [
         "priceReference": {
           "chainId": 56,
           "asset": "AMCB"
-        }
-      },
-      "AWDH": {
-        "address": "0x4dfb1bb6b40ffb297bfd52a04a7c4679c14c29ed",
-        "symbol": "aWDH",
-        "decimals": 18,
-        "icon": "awdh",
-        "priceReference": {
-          "chainId": 56,
-          "asset": "AWDH"
         }
       },
       "MSFTB": {
