@@ -25,7 +25,7 @@ export function validateChainConfig(c) {
   const addresses = new Set();
   for (const [key,t] of Object.entries(c.tokens)) {
     if (!KEY.test(key) || !isRecord(t)) fail("token key/shape " + key);
-    const allowed = ["address","symbol","decimals","icon"];
+    const allowed = ["address","symbol","decimals","icon","priceReference"];
     for (const k of Object.keys(t)) if (!allowed.includes(k)) fail("token unexpected field " + key + ":" + k);
     for (const k of ["address","symbol","icon"]) if (!(k in t)) fail("token missing " + key + ":" + k);
     verifyAddress(t.address, "tokens." + key);
@@ -33,6 +33,13 @@ export function validateChainConfig(c) {
     addresses.add(t.address.toLowerCase());
     if (typeof t.symbol !== "string" || !t.symbol || typeof t.icon !== "string" || !ICON.test(t.icon)) fail("token symbol/icon " + key);
     if ("decimals" in t && (!Number.isInteger(t.decimals) || t.decimals < 0 || t.decimals > 36)) fail("token decimals " + key);
+    if ("priceReference" in t) {
+      const ref = t.priceReference;
+      if (c.environment !== "testnet" || !isRecord(ref)) fail("testnet priceReference " + key);
+      keysOnly(ref, ["chainId","asset"], "priceReference " + key);
+      if (!Number.isSafeInteger(ref.chainId) || ref.chainId < 1 || ref.chainId === c.chainId ||
+          typeof ref.asset !== "string" || !KEY.test(ref.asset)) fail("invalid priceReference " + key);
+    }
   }
   if (!isRecord(c.contracts)) fail("contracts");
   keysOnly(c.contracts,["wrappedNative"],"contracts");
@@ -60,4 +67,18 @@ export function validateChainConfig(c) {
   if (typeof c.valuation.assumeTestnetRealUsd !== "boolean") fail("valuation flag");
   if (c.chainId === 97 && (c.valuation.assumeTestnetRealUsd || c.valuation.stablecoinCandidates.length)) fail("testnet assets must not be treated as real USD");
   return c;
+}
+
+/** Check cross-chain links after all individual chain files have been validated. */
+export function validatePriceReferences(configurations) {
+  for (const chain of configurations.values()) {
+    for (const [key, token] of Object.entries(chain.tokens)) {
+      const ref = token.priceReference;
+      if (!ref) continue;
+      const target = configurations.get(ref.chainId);
+      if (target?.environment !== "mainnet" || !Object.hasOwn(target.tokens, ref.asset)) {
+        fail("unknown mainnet priceReference for " + chain.slug + "." + key);
+      }
+    }
+  }
 }

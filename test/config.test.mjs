@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getChainConfig, requireChainConfig, getTokenByKey, getTokenByAddress, getWrappedNative,
+import { validatePriceReferences } from "../validate.mjs";
+import { getPriceReference, getChainConfig, requireChainConfig, getTokenByKey, getTokenByAddress, getWrappedNative,
   getOracle, getPaymentPolicy, listChainConfigs, isDirectPaymentAsset, isReserveDisplayAsset, validateChainConfig } from "../index.mjs";
 
 const USDT56 = "0x55d398326f99059ff775485246999027b3197955";
@@ -87,4 +88,59 @@ test("every network requires a positive integer block interval in milliseconds",
       assert.throws(() => validateChainConfig({ ...chain, blockTimeMs: invalid }), /blockTimeMs/);
     }
   }
+});
+
+test("45 BSC test quotes resolve by address to distinct mainnet assets without new permissions", () => {
+  const quotes = Object.entries(getChainConfig(97).tokens).filter(([, t]) => t.priceReference);
+  assert.equal(quotes.length, 45);
+  const targets = new Set();
+  for (const [key, token] of quotes) {
+    const ref = getPriceReference("97", token.address);
+    assert.deepEqual(ref, {chainId: 56, ...getTokenByKey(56, key)});
+    assert.equal(token.decimals, ref.decimals);
+    assert.equal(Object.isFrozen(token.priceReference), true);
+    targets.add(ref.address.toLowerCase());
+    for (const [id, address] of [[97, token.address], [56, ref.address]]) {
+      assert.equal(isDirectPaymentAsset(id, address), false);
+      assert.equal(isReserveDisplayAsset(id, address), false);
+      assert.ok(!getChainConfig(id).valuation.stablecoinCandidates.includes(key));
+    }
+  }
+  assert.equal(targets.size, 45);
+  assert.equal(getChainConfig(97).valuation.assumeTestnetRealUsd, false);
+});
+
+test("price references preserve on-chain symbol case and never infer from a ticker", () => {
+  const sol = "0xcc39ef12d989e0c5d737fd1fd39dfd36585fbac5";
+  assert.equal(getPriceReference(97, sol).address, "0x570a5d26f7765ecb712c0924e4de545b89fd43df");
+  assert.equal(getPriceReference(56, sol), null);
+  assert.equal(getPriceReference(97, USDT97), null);
+  assert.equal(getPriceReference(97, "SOL"), null);
+  assert.equal(getPriceReference(56, getTokenByKey(56, "SOL").address), null);
+  const xaut = getTokenByKey(97, "XAUT");
+  assert.equal(xaut.symbol, "XAUT");
+  const target = getPriceReference(97, xaut.address);
+  assert.equal(target.symbol, "XAUt");
+  assert.equal(target.decimals, 6);
+  assert.equal(getTokenByKey(97, "WBANKCX").symbol, "wBANKCx");
+});
+
+test("reject malformed, circular and unresolved price references", () => {
+  const main = structuredClone(getChainConfig(56));
+  const testnet = structuredClone(getChainConfig(97));
+  main.tokens.SOL.priceReference = {chainId: 97, asset: "SOL"};
+  assert.throws(() => validateChainConfig(main), /testnet priceReference/);
+  for (const bad of [null, {}, {chainId: 97, asset: "SOL"}, {chainId: "56", asset: "SOL"},
+      {chainId: 56, asset: "constructor"}, {chainId: 56, asset: "SOL", price: 1}]) {
+    testnet.tokens.SOL.priceReference = bad;
+    assert.throws(() => validateChainConfig(testnet), /priceReference/);
+  }
+  const registry = new Map([[56, getChainConfig(56)], [97, testnet]]);
+  for (const bad of [{chainId: 56, asset: "MISSING"}, {chainId: 999, asset: "SOL"}]) {
+    testnet.tokens.SOL.priceReference = bad;
+    validateChainConfig(testnet);
+    assert.throws(() => validatePriceReferences(registry), /unknown mainnet priceReference/);
+  }
+  registry.set(999, {...testnet, chainId: 999});
+  assert.throws(() => validatePriceReferences(registry), /unknown mainnet priceReference/);
 });
