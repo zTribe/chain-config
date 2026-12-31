@@ -28,3 +28,16 @@ const allowed = isDirectPaymentAsset(56, asset?.address);
 ```
 
 For a new EVM chain, default all capabilities to false until protocol and indexer verification. Add one `chains/<network>.json`, run `npm run generate` to rebuild the import-free registry, and run validation/tests. The generated registry is checked in CI. Chain deployment, wallet support and Indexer adapters must be verified separately before any product capability is enabled.
+
+## Testnet Quote prices
+
+The 45 BSC test Quotes deployed in [this batch](https://testnet.bscscan.com/tx/0x66a1467d90012128a81475edad3df262273f253de13c809c1cf6da6b2bf79936) have explicit `priceReference` entries in `chains/bsc-testnet.json`. Each points to a chain ID and a registry key in `chains/bsc-mainnet.json`. Keys are uppercase. Symbols preserve the spelling returned by each contract.
+
+```js
+import { getPriceReference } from "@ztribe/chain-config";
+const market = getPriceReference(97, "0xcc39ef12d989e0c5d737fd1fd39dfd36585fbac5");
+// market.chainId === 56, market.key === "SOL"
+// market.address === "0x570a5d26f7765ecb712c0924e4de545b89fd43df"
+```
+
+Use the returned chain ID and address to look up a reference market. Keep balances and amounts keyed by the original chain and address. An unmapped asset or disabled valuation returns `null`. Never infer a mapping from a symbol. The registry supplies no live price, redemption guarantee or dollar peg. These references leave payment and Reserve policies unchanged.

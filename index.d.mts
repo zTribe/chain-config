@@ -3,6 +3,7 @@ export interface TokenConfig {
   symbol: string;
   icon: string;
   decimals?: number;
+  priceReference?: Readonly<{chainId: number; asset: string}>;
 }
 export interface OracleConfig {
   address: string;
@@ -41,6 +42,7 @@ export function getChainConfig(chainId: number | string): ChainConfig | null;
 export function requireChainConfig(chainId: number | string): ChainConfig;
 export function getTokenByKey(chainId: number | string, key: string): TokenInfo | null;
 export function getTokenByAddress(chainId: number | string, address: string): TokenInfo | null;
+export function getPriceReference(chainId: number | string, address: string): (TokenInfo & {chainId: number}) | null;
 export function isDirectPaymentAsset(chainId: number | string, address: string): boolean;
 export function isReserveDisplayAsset(chainId: number | string, address: string): boolean;
 export function getPaymentPolicy(chainId: number | string): PaymentPolicy | null;

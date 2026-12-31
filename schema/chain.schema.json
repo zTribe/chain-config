@@ -91,6 +91,18 @@
       ]
     }
   },
+  "if": {
+    "properties": { "environment": { "const": "mainnet" } }
+  },
+  "then": {
+    "properties": {
+      "tokens": {
+        "additionalProperties": {
+          "properties": { "priceReference": false }
+        }
+      }
+    }
+  },
   "$defs": {
     "address": {
       "type": "string",
@@ -131,6 +143,22 @@
       "properties": {
         "address": {
           "$ref": "#/$defs/address"
+        },
+        "priceReference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["chainId", "asset"],
+          "properties": {
+            "chainId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "asset": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          }
         },
         "symbol": {
           "type": "string",
